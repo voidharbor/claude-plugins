@@ -36,7 +36,7 @@ Or pick a la carte — each skill is also its own plugin, independent of the res
 | **ultracode-lite** | Runs multi-agent `Workflow` orchestration on a lean budget: scout inline, fan out narrow, set model and effort on every agent, pipeline instead of parallel. | `Workflow` tool |
 | **c-assistant** | `/c-assistant` reads every session you have open on demand and reports which are blocked on you, with `/c-assistant-voice` as a spoken variant for when your hands are busy. | Python 3 |
 | **refresh** | Shows the last prompt you actually typed, word for word, read from the transcript on disk — so it survives context being summarized. | Python 3 |
-| **ultra-prompt** | Rewrites the prompt you just typed into a stronger one: gathers the session's real context, hands it to a more capable model, prints the result and stops. It never runs the prompt. | Python 3 |
+| **ultra-prompt** | Rewrites the prompt you just typed into a stronger one: gathers the session's real context, hands it to a more capable model, prints the result and stops. Anything it could not verify comes back as a multiple choice popup. It never runs the prompt. | Python 3 |
 | **rename-session** | Renames the current session from what the conversation was actually about, so a list of thirty sessions is readable instead of thirty copies of your opening message. | Python 3 |
 | **product-forge** | A propose/apply pair that keeps a product you maintain competitive: `/product-forge` reviews it weekly against its rivals and proposes at most four small, numbered items; `/product-forge-apply` builds only what you approve, behind the repo's own gates. | nothing |
 | **perf-pass** | A dedicated performance session — idle CPU, memory, GPU — where the only accepted proof is a measured before/after number, and anything that can't show a number gets reverted. | nothing |
@@ -138,9 +138,10 @@ than a writing problem. Turning "fix the footer" into a well structured request 
 acceptance criteria is easy and nearly worthless. Discovering that there are two footers,
 and that fixing one leaves the other stale, is what makes the prompt executable, so the
 command spends most of its effort reading the project before it writes a word. Anything
-it could not verify goes to the bottom as an open question instead of being asserted as
-spec, because a confidently invented requirement is worse than the vague prompt you
-started with. It shares its transcript reader with `refresh` and registers itself as a
+it could not verify comes back as an open question instead of being asserted as spec,
+because a confidently invented requirement is worse than the vague prompt you started
+with; since 1.1.0 those questions are asked as a multiple choice popup and the answers
+are folded into the final prompt. It shares its transcript reader with `refresh` and registers itself as a
 self command there, so a bare `/ultra-prompt` improves what you actually typed instead of
 improving the word "/ultra-prompt".
 

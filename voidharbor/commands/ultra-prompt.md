@@ -98,14 +98,16 @@ blockquote.** Blockquote markers get copied along with the text and corrupt the 
 
 Then the "What changed" bullets. Then nothing.
 
-Do not offer to run it. Do not start on it. Do not ask a follow up question. The user
-chose this command because they want the text back in their hands, and they will decide
-where it goes.
+Do not offer to run it. Do not start on it. Do not ask any follow up question except the
+open-questions popup below. The user chose this command because they want the text back
+in their hands, and they will decide where it goes.
 
-Two exceptions worth one extra line:
+Two exceptions:
 
-- The rewrite came back with OPEN QUESTIONS: surface them under the bullets so they are
-  seen before the prompt gets pasted.
+- The rewrite came back with OPEN QUESTIONS: ask them with AskUserQuestion as multiple
+  choice. Max 4 per popup, so use a second popup for the rest. Put the recommended option
+  first. Then fold the answers into the prompt and reprint the final version in a fenced
+  code block, with one line per answer saying what it changed. Still never run it.
 - The rewrite came back materially different in intent from what was typed: say so
   plainly in one line, and show the original alongside it.
 

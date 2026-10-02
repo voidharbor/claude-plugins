@@ -95,7 +95,7 @@
     {
       "name": "ultra-prompt",
       "description": "Rewrite the prompt you just typed into a stronger one before you send it. Gathers the session's real context first - actual paths, project instructions, what this session has been doing - hands it to a more capable model, then prints the rewrite and stops. It never runs the prompt.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "./ultra-prompt",
       "category": "productivity",
       "author": {
@@ -191,7 +191,7 @@
     {
       "name": "voidharbor",
       "description": "The whole set in one install - all fifteen skills, namespaced /voidharbor:<name>. Install this bundle, or pick skills a la carte below.",
-      "version": "1.5.0",
+      "version": "1.5.1",
       "source": "./voidharbor",
       "category": "productivity",
       "author": {
