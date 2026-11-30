@@ -7,7 +7,7 @@ Usage:
 
 Reads only the tail of each .jsonl transcript, so it is cheap even on the 70MB ones.
 Prints one block per session: topic, state, the user's last message, the session's
-last reply. The reading and judging is yours -- this just gets the text in front
+last reply. The reading and judging is yours. This just gets the text in front
 of you without loading gigabytes into context.
 """
 import json, os, re, sys, time, glob
@@ -89,7 +89,7 @@ def first_user(path):
             if t.lstrip().startswith("<command-") or t.lstrip().startswith("<local-command"):
                 continue
             return " ".join(t.split())[:300]
-    return "(opened with a slash command -- read the tail for the real topic)"
+    return "(opened with a slash command, read the tail for the real topic)"
 
 
 def scan(path, self_id, verbose=False):
@@ -124,9 +124,9 @@ def scan(path, self_id, verbose=False):
 
     age_min = (time.time() - mtime) / 60
     if interrupted:
-        state = "INTERRUPTED mid-task -- needs a nudge to resume"
+        state = "INTERRUPTED mid-task, needs a nudge to resume"
     elif ASK_PAT.search(last_asst[-900:]):
-        state = "ASKED A QUESTION -- waiting on an answer"
+        state = "ASKED A QUESTION, waiting on an answer"
     else:
         state = "idle, no explicit question"
     live = "LIVE" if age_min < 30 else ("recent" if age_min < 240 else "stale")

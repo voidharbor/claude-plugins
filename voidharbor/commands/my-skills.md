@@ -15,7 +15,7 @@ their work. Note them in a one-line footer, never in the table.
 
 ## Where their work lives
 
-Scan all of these. Missing directories are normal — say "none" and move on, do not
+Scan all of these. Missing directories are normal: say "none" and move on, do not
 treat it as an error.
 
 | Source | Path |
@@ -25,16 +25,16 @@ treat it as an error.
 | Subagents | `~/.claude/agents/*.md` |
 | Project-scoped | `<project>/.claude/{commands/*.md,skills/*/SKILL.md,agents/*.md}` |
 | Hooks | the `hooks` key in `~/.claude/settings.json` and `settings.local.json` |
-| Scheduled routines | the `/schedule` skill, or https://claude.ai/code/routines |
+| Cloud scheduled tasks (formerly routines) | the `/schedule` skill, or https://claude.ai/code/routines |
 
-Two traps:
+Three traps:
 
 - **Parse settings JSON, never grep it.** The word `hooks` also appears inside
   permission strings and webhook URLs, so grep reports hooks that do not exist.
 - **Project paths contain spaces.** Use
   `find ~ -maxdepth 5 -type d -name ".claude" -print0` piped to a null-delimited
   read, or the loop silently shreds every path.
-- **`CronList` is session-scoped** and will report nothing for cloud routines.
+- **`CronList` is session-scoped** and will report nothing for cloud scheduled tasks.
   It is not evidence that none exist.
 
 ## The three tiers
@@ -42,20 +42,20 @@ Two traps:
 The axis is **how much of the author's private world you must already have for
 this to run.**
 
-**1 — Generic.** Runs on a stranger's machine unmodified. Names no person, no
+**1. Generic.** Runs on a stranger's machine unmodified. Names no person, no
 organization, no account, no absolute path in someone's home directory. May
 require a common dependency (an MCP, a browser extension, a tool) as long as it
 is one anybody can install.
 
-**2 — Personal.** Assumes *this user's* setup — their home directory, their
-folder layout, their installed MCPs, their habits — but is not welded to any one
+**2. Personal.** Assumes *this user's* setup (their home directory, their
+folder layout, their installed MCPs, their habits) but is not welded to any one
 organization or account. A stranger could use it after a find-and-replace.
 
-**3 — Private.** Welded to one organization, account, customer, or document.
+**3. Private.** Welded to one organization, account, customer, or document.
 Names a company, a client, a phone number, a rate sheet, a self-hosted host, an
 internal system, a campaign ID. Useless to anyone else and unsafe to publish.
 
-## How to classify — run the test, do not eyeball it
+## How to classify: run the test, do not eyeball it
 
 Build the tier-3 pattern from what you can discover plus what the user tells you.
 **Ask once, up front:** "Which organizations, clients, products, or internal
@@ -72,7 +72,7 @@ grep -niE "$USER|$HOME|/Users/[a-z]|/home/[a-z]|MacBook|iMac" FILE
 ```
 
 Also flag any **capitalized multi-word proper noun** that is not a well-known
-product — those are usually company, client, or project names the generic
+product. Those are usually company, client, or project names the generic
 patterns miss.
 
 Then **read every hit before it counts.** Three kinds do not:
@@ -92,13 +92,13 @@ So:
 - else any tier-2 hit, or a tier-3 mention → **Personal**
 - else → **Generic**
 
-Grep is the floor. It cannot see an unnamed specific — "the rate sheet in the
+Grep is the floor. It cannot see an unnamed specific: "the rate sheet in the
 shared drive", "the office line", "the usual client". If the prose assumes a
 resource only this user has, promote the tier and say which line did it. Always
 quote the deciding line so they can argue with the call.
 
 **A credential, key, or ID number is never merely a mention.** It is Private on
-sight, and say so loudly — that is the finding people actually need.
+sight, and say so loudly. That is the finding people actually need.
 
 ## Output
 
@@ -106,15 +106,15 @@ Sorted **most generic first**, so the publishable ones are at the top and the
 locked ones are at the bottom. Tiers as section headers.
 
 ```
-## 1 — Generic · safe to publish as-is
+## 1. Generic · safe to publish as-is
 | Item | Does | Needs |
 |---|---|---|
 
-## 2 — Personal · publishable after a scrub
+## 2. Personal · publishable after a scrub
 | Item | Does | What ties it to you |
 |---|---|---|
 
-## 3 — Private · never publish
+## 3. Private · never publish
 | Item | Does | What locks it |
 |---|---|---|
 ```

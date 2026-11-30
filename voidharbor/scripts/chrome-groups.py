@@ -12,7 +12,7 @@ Why this can close another session's tabs when the MCP cannot
 Chrome's AppleScript `id of tab` is the SAME integer the Claude in Chrome
 extension reports as `tabId` (verified 2026-08-02). Every session's transcript
 records its tab group as {"tabId":N,"url":...}. So an orphaned tab can be closed
-by EXACT ID -- never guessed from a URL, which is the mistake that closes the
+by EXACT ID, never guessed from a URL, which is the mistake that closes the
 user's own tabs. Duplicate URLs across the user's tabs and Claude's tabs are the
 normal case, not the edge case.
 
@@ -70,7 +70,7 @@ def chrome_start_epoch():
 def current_tabs():
     """[(tab_id, url)] for every tab open in Chrome right now.
 
-    id + URL only -- neither can contain the delimiter, so parsing cannot be
+    id + URL only: neither can contain the delimiter, so parsing cannot be
     fooled by a page title.
 
     NOTE: the delimiter is `ASCII character 9`, not AppleScript's `tab`
@@ -124,7 +124,7 @@ def tab_records(block):
     """Every (tabId, url, groupId) the extension reported in one tool_result.
 
     The payload is JSON *nested inside* a JSON string, so it arrives escaped
-    (\\"tabId\\"). Decoding it properly beats regexing the escaped form -- a
+    (\\"tabId\\"). Decoding it properly beats regexing the escaped form: a
     naive '"tabId"' substring test matches the tool SCHEMAS that tool-search
     writes into the transcript while missing every real result."""
     out = []
@@ -216,7 +216,7 @@ def main():
                     help="close tabs owned by sessions that have ended")
     ap.add_argument("--include-live", action="store_true",
                     help="ALSO close tabs owned by sessions that are still "
-                         "running. Only with the user's explicit go-ahead -- a "
+                         "running. Only with the user's explicit go-ahead: a "
                          "live session may be mid-browser-task and will lose "
                          "the page it is working on.")
     ap.add_argument("--dry-run", action="store_true",
@@ -248,7 +248,7 @@ def main():
     print(f"Chrome up since {time.strftime('%a %b %d %H:%M', time.localtime(start))} "
           f"| {len(tabs)} tabs open | this session {me[:8] or '?'}")
     if not have_reg:
-        print(f"NOTE: no session registry (~/.claude/session-registry) -- install the "
+        print(f"NOTE: no session registry (~/.claude/session-registry). Install the "
               f"c-assistant plugin for process-level liveness.\n      Falling back to "
               f"transcript mtime alone, idle window widened to {idle} min. "
               f"Consider --dry-run first.")

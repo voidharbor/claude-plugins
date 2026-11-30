@@ -32,7 +32,7 @@ class BundleCopiesInSync(unittest.TestCase):
                 with open(src, "rb") as a, open(dst, "rb") as b:
                     self.assertEqual(
                         a.read(), b.read(),
-                        f"{dst_rel} drifted from the ultra-prompt original -- "
+                        f"{dst_rel} drifted from the ultra-prompt original: "
                         f"re-copy it (cp ultra-prompt/{src_rel} "
                         f"voidharbor/{dst_rel})",
                     )
@@ -51,7 +51,7 @@ class SharedScriptInSync(unittest.TestCase):
             with self.subTest(file=rel):
                 self.assertEqual(
                     bodies[rel], bodies[first],
-                    f"{rel} drifted from {first} -- the two plugins share this "
+                    f"{rel} drifted from {first}: the two plugins share this "
                     f"script and all three copies must match",
                 )
 
@@ -93,7 +93,7 @@ class ScriptIsSelfContained(unittest.TestCase):
                 hits = self.HOME_PATH.findall(body)
                 self.assertEqual(
                     hits, [],
-                    f"{rel} hardcodes a home directory {hits} -- use "
+                    f"{rel} hardcodes a home directory {hits}: use "
                     f"os.path.expanduser('~/...') so it runs on any machine",
                 )
 

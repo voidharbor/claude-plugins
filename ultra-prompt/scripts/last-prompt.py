@@ -14,7 +14,7 @@ the model can see. The .jsonl on disk still has it exactly as typed.
 
 What counts as "a prompt": anything the user sent by hand, including slash commands
 (shown as "/name args"). Deliberately NOT counted: tool results, system-injected
-messages, subagent chatter, command stdout, and /refresh itself -- otherwise
+messages, subagent chatter, command stdout, and /refresh itself. Otherwise
 /refresh would just report /refresh.
 
 Transcripts are only ever read, never written.

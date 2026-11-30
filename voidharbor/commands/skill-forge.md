@@ -1,5 +1,5 @@
 ---
-description: Use for a recurring audit of everything you have authored for Claude — commands, skills, helper scripts, published plugins — when you want real defects found and staged as numbered items to approve, not silently fixed. Proposes only; /skill-forge-apply applies what you approve.
+description: Use for a recurring audit of everything you have authored for Claude (commands, skills, helper scripts, published plugins) when you want real defects found and staged as numbered items to approve, not silently fixed. Proposes only; /skill-forge-apply applies what you approve.
 ---
 
 Audit your own Claude work, find what is actually wrong with it, and stage the
@@ -15,7 +15,7 @@ Optional arguments:
 - `--dry-run` to do the whole audit and stage the proposals, but write nothing
   to the proposals inbox
 
-## Step 1 — read what exists
+## Step 1: read what exists
 
 ```bash
 date "+%Y-%m-%d %H:%M:%S %Z"
@@ -25,13 +25,13 @@ ls ~/.claude/commands/*.md ~/.claude/skills/*/SKILL.md ~/.claude/bin/* 2>/dev/nu
 Read **every** command and skill file in full, plus any helper script they call.
 Skimming produces generic advice; the whole value here is specificity.
 
-If any of this work is published — a plugins repo, a marketplace — fetch the
+If any of this work is published (a plugins repo, a marketplace), fetch the
 published copy of each file and **diff it against the local one**. Drift between
 the two is itself a finding: a local version written for you and a published
 version written for strangers can silently diverge until a fix lands in only
 one of them.
 
-## Step 2 — find real defects, not polish
+## Step 2: find real defects, not polish
 
 For each skill, hunt for the failure modes that actually bite:
 
@@ -53,17 +53,17 @@ Two rules that keep this honest:
   You cannot know that a change made anything faster or cheaper. Say "should"
   and say why, or say nothing. A fabricated benchmark is worse than no proposal.
 
-## Step 3 — propose new skills, with evidence
+## Step 3: propose new skills, with evidence
 
 Look for recurring manual toil in the actual record, not in your imagination:
 memory files, recent transcripts, and any rule currently written as "remember
-to do X every time" — those are skills waiting to be written.
+to do X every time": those are skills waiting to be written.
 
 Each idea must cite the specific file or memory that shows the need. An idea
 with no citation is a guess; do not propose it. Reject anything an existing
 command already covers.
 
-## Step 4 — stage the diffs
+## Step 4: stage the diffs
 
 Write the full detail to `~/.claude/skill-forge/proposals-<YYYY-MM-DD>.json`:
 
@@ -78,17 +78,17 @@ Write the full detail to `~/.claude/skill-forge/proposals-<YYYY-MM-DD>.json`:
 ```
 
 `anchor` must be text you have literally seen in the file this run.
-`/skill-forge-apply` refuses an item whose anchor no longer matches — that is
+`/skill-forge-apply` refuses an item whose anchor no longer matches. That is
 the guard against applying a stale proposal to a file that moved underneath it.
 
 Create the directory if it does not exist. This file is the payload; the inbox
 entry is only the summary the user reads.
 
-## Step 5 — hand off to one inbox
+## Step 5: hand off to one inbox
 
 Append a numbered summary of each item to `~/.claude/skill-forge/PROPOSALS.md`.
 If the user already keeps a single review file they actually read, append to
-that instead — **never create a second queue they have to remember to visit.**
+that instead. **Never create a second queue they have to remember to visit.**
 
 Each item reads:
 
@@ -108,7 +108,7 @@ can repropose them.
 `SKILL-` IDs are never renumbered and never reused. Before assigning one, scan
 the inbox and the previous `proposals-*.json` files for the highest ID used.
 
-## Step 6 — report
+## Step 6: report
 
 Short. What you read, how many items you staged, what you dropped and why, and
 the one finding you would act on first. Say plainly if a skill came back clean;

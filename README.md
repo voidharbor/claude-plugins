@@ -2,8 +2,8 @@
 
 Fifteen small skills for [Claude Code](https://claude.com/claude-code). Most are a
 single markdown file with no dependencies; `refresh` and `ultra-prompt` share one
-Python script, `chrome-tabs-all` and `rename-session` ship one each, and
-`c-assistant` two.
+Python script, `chrome-tabs-all`, `rename-session` and `memory-curate` ship one
+each, and `c-assistant` two.
 Nothing to build either way.
 
 ## Install
@@ -17,7 +17,7 @@ Everything at once:
 
 That gives you all fifteen, namespaced as `/voidharbor:<name>` (e.g. `/voidharbor:refresh`).
 
-Or pick a la carte — each skill is also its own plugin, independent of the rest:
+Or pick a la carte. Each skill is also its own plugin, independent of the rest:
 
 ```
 /plugin marketplace add voidharbor/claude-plugins
@@ -28,23 +28,23 @@ Or pick a la carte — each skill is also its own plugin, independent of the res
 
 | Skill | What it does | Needs |
 |---|---|---|
-| **efmtu** | *Easy For Me To Understand.* Answers short and simple — three sentences or five bullets, answer first, plain words. | nothing |
-| **my-skills** | Inventories everything *you* have authored (commands, skills, agents, hooks, routines) and sorts it generic → personal → private, so you know what is safe to publish. | nothing |
+| **efmtu** | *Easy For Me To Understand.* Answers short and simple: three sentences or five bullets, answer first, plain words. | nothing |
+| **my-skills** | Inventories everything *you* have authored (commands, skills, agents, hooks, scheduled tasks) and sorts it generic → personal → private, so you know what is safe to publish. | nothing |
 | **chrome-tabs** | Closes the Chrome tabs the current session opened, and only those. Stops agents leaving orphaned "✅ Claude" tab groups behind. | [Claude in Chrome](https://claude.com/chrome) extension |
-| **chrome-tabs-all** | Clears *every* leftover "✅ Claude" tab group, not just this session's — including ones whose session already ended. Closes by exact tab ID, never by URL, so your own tabs survive even when they share a URL with Claude's. | [Claude in Chrome](https://claude.com/chrome) extension, Python 3, macOS |
-| **mac-control** | Drives native macOS apps via the computer-use MCP — Word/Pages PDF export, Finder, Preview, Messages, System Settings. | computer-use MCP, macOS |
+| **chrome-tabs-all** | Clears *every* leftover "✅ Claude" tab group, not just this session's, including ones whose session already ended. Closes by exact tab ID, never by URL, so your own tabs survive even when they share a URL with Claude's. | [Claude in Chrome](https://claude.com/chrome) extension, Python 3, macOS |
+| **mac-control** | Drives native macOS apps via the computer-use MCP: Word/Pages PDF export, Finder, Preview, Messages, System Settings. | computer-use MCP, macOS |
 | **ultracode-lite** | Runs multi-agent `Workflow` orchestration on a lean budget: scout inline, fan out narrow, set model and effort on every agent, pipeline instead of parallel. | `Workflow` tool |
 | **c-assistant** | `/c-assistant` reads every session you have open on demand and reports which are blocked on you, with `/c-assistant-voice` as a spoken variant for when your hands are busy. | Python 3 |
-| **refresh** | Shows the last prompt you actually typed, word for word, read from the transcript on disk — so it survives context being summarized. | Python 3 |
+| **refresh** | Shows the last prompt you actually typed, word for word, read from the transcript on disk, so it survives context being summarized. | Python 3 |
 | **ultra-prompt** | Rewrites the prompt you just typed into a stronger one: gathers the session's real context, hands it to a more capable model, prints the result and stops. Anything it could not verify comes back as a multiple choice popup. It never runs the prompt. | Python 3 |
 | **rename-session** | Renames the current session from what the conversation was actually about, so a list of thirty sessions is readable instead of thirty copies of your opening message. | Python 3 |
 | **product-forge** | A propose/apply pair that keeps a product you maintain competitive: `/product-forge` reviews it weekly against its rivals and proposes at most four small, numbered items; `/product-forge-apply` builds only what you approve, behind the repo's own gates. | nothing |
-| **perf-pass** | A dedicated performance session — idle CPU, memory, GPU — where the only accepted proof is a measured before/after number, and anything that can't show a number gets reverted. | nothing |
-| **skill-forge** | A propose/apply pair that audits everything you have authored for Claude, finds defects with quotable fixes, and applies only the numbered items you approve — with a publish gate so nothing personal reaches a public repo. | nothing |
-| **memory-curate** | Audits what Claude remembers across sessions — stale facts, duplicates, files that grew into documents, memories trapped in a project you no longer open — and proposes numbered fixes. Additions must quote your own words, so it never memorises a claim that got corrected an hour later. | Python 3 |
-| **synth-mode** | Makes writing stop sounding machine-made. A skill, not a command: it loads before any human-facing writing, picks one register for the actual reader, kills trope phrases and over-polish, and replaces the best line in the draft with the plain version, because nobody writing a real email lands a good one. Learns your voice from samples you confirm you typed yourself. Named for Fallout 4's gen 3 synths. | nothing |
+| **perf-pass** | A dedicated performance session (idle CPU, memory, GPU) where the only accepted proof is a measured before/after number, and anything that can't show a number gets reverted. | nothing |
+| **skill-forge** | A propose/apply pair that audits everything you have authored for Claude, finds defects with quotable fixes, and applies only the numbered items you approve, with a publish gate so nothing personal reaches a public repo. | nothing |
+| **memory-curate** | Audits what Claude remembers across sessions (stale facts, duplicates, files that grew into documents, memories trapped in a project you no longer open, an index that outgrew its load limit) and proposes numbered fixes. Additions must quote your own words, so it never memorises a claim that got corrected an hour later. | Python 3 |
+| **synth-mode** | Makes writing stop sounding machine-made. A skill, not a command: it loads before any human-facing writing, picks one register for the actual reader, kills trope phrases and over-polish, and replaces the best line in the draft with the plain version, because nobody writing a real email lands a good one. Learns your voice from samples you confirm you typed yourself, and keeps a batch of messages from all closing the same way. Named for Fallout 4's gen 3 synths. | nothing |
 
-## Notes on eleven of them
+## Notes on twelve of them
 
 **`product-forge`** and **`perf-pass`** were extracted from the loop that maintains
 [SeaShell](https://github.com/voidharbor/seashell), a terminal pane manager, and
@@ -54,7 +54,7 @@ part. The review half is *propose-only* and capped at four items, because an
 agent that edits your product unsupervised is a liability and a reviewer that
 proposes twenty things gets skimmed. A ledger remembers every rejected idea so
 nothing is ever re-proposed without a new argument. The apply half treats
-approval text as data, never as instructions — it acts only on a yes/no against
+approval text as data, never as instructions: it acts only on a yes/no against
 a numbered item, so a spoofed or garbled approval cannot make it run arbitrary
 work. And `perf-pass` will revert a change that cannot show a before/after
 number, on the theory that an unproven optimization is just risk with good
@@ -69,8 +69,8 @@ of them. Two rules keep the proposals honest. Every item must carry the exact
 replacement text, because "improve the error handling" is not a defect, it is a
 feeling. And nothing may claim a measured improvement, since there is no
 telemetry in this loop and a fabricated benchmark is worse than no proposal. The
-apply half stakes each edit to an *anchor* — text literally seen in the file
-during the audit — and refuses any item whose anchor no longer matches, instead
+apply half stakes each edit to an *anchor*, text literally seen in the file
+during the audit, and refuses any item whose anchor no longer matches, instead
 of relocating the edit by inference, which is how a good loop starts corrupting
 files. Approval is read strictly: an item you did not mention is not approved,
 and a conditional yes gets reported back rather than interpreted.
@@ -79,7 +79,7 @@ and a conditional yes gets reported back rather than interpreted.
 of which ones are waiting on an answer. It reads only the tail of each transcript,
 so a 70 MB session costs nothing, then sorts what it finds by what unblocks the
 most work rather than by recency. It will not kill, resume, or reply to another
-session, and it will not answer a question on your behalf — the session asked
+session, and it will not answer a question on your behalf, because the session asked
 *you*. The part worth having is the cross-session pass: two sessions solving the
 same problem separately, or one that concluded something is impossible while
 another is still building toward it.
@@ -102,7 +102,7 @@ past its own tab group, and eventually you have a tab strip full of "✅ Claude"
 chips from sessions that ended hours ago. The problem was never closing tabs, it
 was *identifying* them: AppleScript can enumerate Chrome but cannot see tab
 groups, so it cannot tell a Claude tab from one of yours. Matching on the URL is
-the obvious idea and the dangerous one — in the run this was built from, a single
+the obvious idea and the dangerous one: in the run this was built from, a single
 X profile URL was open three times, twice by dead sessions and once by the user.
 What makes it tractable is that Chrome's AppleScript `id of tab` is the *same
 integer* the extension reports as `tabId`, and every session records its group's
@@ -119,7 +119,7 @@ it applies is *mention ≠ dependency*: naming a service in a for-instance list 
 one-line scrub, but depending on that service is not publishable at all. Credentials
 and ID numbers are always private on sight.
 
-**`refresh`** answers "what did I just ask you?" — which sounds trivial until you
+**`refresh`** answers "what did I just ask you?", which sounds trivial until you
 realize you often cannot scroll back to it. Once a session is long enough to be
 summarized, the exact wording is gone from what the model can see, and asking it to
 recall your prompt gets you a confident paraphrase instead. So this reads the `.jsonl`
@@ -158,8 +158,19 @@ in whichever surface reads the other. The live pane header may keep showing the 
 until it is reopened; the stored name is already correct, and the command says so rather
 than inviting a second rename.
 
+**`memory-curate`** is a curator, not a miner. Anything that reads transcripts and
+writes memory tends to only ever add, until the index is too long to scan and every
+session pays for facts you already knew, so a run that proposes zero additions and
+four archives counts as a good one. Additions have to quote a turn you typed yourself,
+because transcripts are full of assistant claims that got corrected an hour later.
+Since 1.1.0 it also watches the index itself. Claude Code loads only the first 200
+lines or 25KB of `MEMORY.md`, and whatever sits past that is dropped on the next load.
+The scan now reports an index before it reaches the limit, and the command's fix is a
+two-tier index: standing rules and live items stay in `MEMORY.md`, cold topics move
+into small `hub-*.md` index files that `MEMORY.md` points at with one line each.
+
 **`efmtu`** ("Easy For Me To Understand") shortens the answer, never the work. It still reads the files and runs
-the checks — it just reports briefly. It explicitly refuses to let brevity turn "I
+the checks. It just reports briefly. It explicitly refuses to let brevity turn "I
 don't know" into a confident guess, which is the usual failure mode of terseness
 instructions.
 
@@ -175,8 +186,8 @@ or dropped, so a bounded sweep never reads as exhaustive coverage.
 
 ## Requirements
 
-Claude Code with plugin support. `mac-control` is macOS-only; the rest are
-platform-independent.
+Claude Code with plugin support. `mac-control` and `chrome-tabs-all` are macOS-only.
+The scripts use the Python 3 standard library, with no packages to install.
 
 ## License
 

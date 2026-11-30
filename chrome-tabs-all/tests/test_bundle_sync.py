@@ -24,7 +24,7 @@ class BundleCopiesInSync(unittest.TestCase):
                 with open(src, "rb") as a, open(dst, "rb") as b:
                     self.assertEqual(
                         a.read(), b.read(),
-                        f"{dst_rel} drifted from the chrome-tabs-all original -- "
+                        f"{dst_rel} drifted from the chrome-tabs-all original: "
                         f"re-copy it (cp chrome-tabs-all/{src_rel} "
                         f"voidharbor/{dst_rel})",
                     )
@@ -50,7 +50,7 @@ class ScriptIsSelfContained(unittest.TestCase):
                 hits = self.HOME_PATH.findall(body)
                 self.assertEqual(
                     hits, [],
-                    f"{rel} hardcodes a home directory {hits} -- use "
+                    f"{rel} hardcodes a home directory {hits}: use "
                     f"os.path.expanduser('~/...') so it runs on any machine",
                 )
 

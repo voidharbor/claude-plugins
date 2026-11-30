@@ -1,7 +1,7 @@
 {
   "name": "ultra-prompt",
-  "description": "Rewrite the prompt you just typed into a stronger one, using a more capable model and the session's real context, then hand it back without running it.",
-  "version": "1.1.0",
+  "description": "Rewrite the prompt you just typed into a stronger one before you send it. Gathers the session's real context first - actual paths, project instructions, what this session has been doing - hands it to a more capable model, then prints the rewrite and stops. It never runs the prompt.",
+  "version": "1.1.1",
   "author": {
     "name": "voidharbor",
     "url": "https://github.com/voidharbor"

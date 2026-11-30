@@ -21,7 +21,7 @@ def write_entry(reg, sid, pid, pane_id="pane-1", tty="ttys004", age_s=0):
 
 
 class PruneDeadEntries(unittest.TestCase):
-    """register-session.py must prune entries whose process is gone —
+    """register-session.py must prune entries whose process is gone;
     measured 2026-08-02: 55 of 68 entries carried dead pids after one day."""
 
     def test_prunes_dead_keeps_live_and_own(self):

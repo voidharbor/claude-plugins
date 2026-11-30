@@ -63,6 +63,8 @@ WIKILINK = re.compile(r"\[\[([^\]]+)\]\]")
 
 OVERSIZE = 15000  # bytes; above this a "fact" has become a document
 LARGE = 8000
+INDEX_MAX_BYTES = 22000  # MEMORY.md budget, under the 25KB load cap
+INDEX_MAX_LINES = 180  # and under the 200-line load cap
 
 
 def norm(s):
@@ -83,6 +85,32 @@ def check_store(store):
     indexed = {norm(os.path.basename(m)) for m in INDEX_LINE.findall(index_txt)}
     actual = {norm(os.path.basename(f)) for f in store["files"]}
     names = set()
+
+    # Two-tier index: a hub-*.md that MEMORY.md lists is itself an index, so
+    # every file a hub lists counts as indexed.
+    for f in store["files"]:
+        base = os.path.basename(f)
+        if base.startswith("hub-") and norm(base) in indexed:
+            try:
+                hub_txt = open(f, errors="replace").read()
+            except Exception:
+                continue
+            indexed |= {norm(os.path.basename(m)) for m in INDEX_LINE.findall(hub_txt)}
+
+    # Claude Code loads only the first 25KB / 200 lines of MEMORY.md.
+    # Everything past that point never loads, so warn well before it.
+    if os.path.exists(store["index"]):
+        nbytes = os.path.getsize(store["index"])
+        nlines = len(index_txt.splitlines())
+        if nbytes > INDEX_MAX_BYTES or nlines > INDEX_MAX_LINES:
+            issues.append(
+                (
+                    "index-over-cap",
+                    f"MEMORY.md is {nbytes} bytes / {nlines} lines (limit "
+                    f"{INDEX_MAX_BYTES} / {INDEX_MAX_LINES}); Claude Code loads only the first "
+                    "25KB / 200 lines, so move cold lines into a hub-*.md",
+                )
+            )
 
     for f in store["files"]:
         base = os.path.basename(f)

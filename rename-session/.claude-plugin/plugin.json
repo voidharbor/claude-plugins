@@ -1,7 +1,7 @@
 {
   "name": "rename-session",
-  "description": "Rename the current session from what the conversation was actually about, so it is findable later in the resume picker instead of being titled after your first message.",
-  "version": "1.0.0",
+  "description": "Rename the current session from what the conversation was actually about, not from your first message. Writes both places the app writes on a rename, so the title survives in the resume picker.",
+  "version": "1.0.1",
   "author": {
     "name": "voidharbor",
     "url": "https://github.com/voidharbor"

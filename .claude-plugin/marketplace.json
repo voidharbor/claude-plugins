@@ -5,13 +5,13 @@
     "url": "https://github.com/voidharbor"
   },
   "metadata": {
-    "description": "Small, sharp Claude Code commands: answer briefly, audit what you have built, clean up after yourself, drive native macOS apps, recover what you last asked, keep what Claude remembers accurate, run multi-agent workflows without burning the budget, and keep what you ship reviewed, fast, and improving."
+    "description": "Small, sharp Claude Code skills: answer briefly, audit what you have built, clean up after yourself, drive native macOS apps, recover what you last asked, sharpen a prompt before you send it, name sessions so you can find them, see which sessions are waiting on you, write without machine tells, keep what Claude remembers accurate, run multi-agent workflows without burning the budget, and keep what you ship reviewed, fast, and improving."
   },
   "plugins": [
     {
       "name": "efmtu",
       "description": "\"Easy For Me To Understand\" - answer short and simple. Three sentences or five bullets, answer first, plain words - without letting brevity turn a hedge into a false promise.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "source": "./efmtu",
       "category": "productivity",
       "author": {
@@ -22,8 +22,8 @@
     },
     {
       "name": "my-skills",
-      "description": "Inventory every command, skill, agent, hook and routine you have authored, sorted generic to personal to private, so you know what is safe to publish before you publish it.",
-      "version": "1.0.0",
+      "description": "Inventory every command, skill, agent, hook and scheduled task you have authored, sorted generic to personal to private, so you know what is safe to publish before you publish it.",
+      "version": "1.0.1",
       "source": "./my-skills",
       "category": "productivity",
       "author": {
@@ -35,7 +35,7 @@
     {
       "name": "chrome-tabs",
       "description": "Close the Chrome tabs this session opened, and only those - so agents stop leaving orphaned tab groups behind. For groups left by sessions that already ended, see chrome-tabs-all. Requires the Claude in Chrome extension.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "source": "./chrome-tabs",
       "category": "productivity",
       "author": {
@@ -47,7 +47,7 @@
     {
       "name": "mac-control",
       "description": "Drive native macOS apps via the computer-use MCP - Word/Pages PDF export, Finder, Preview, Messages, System Settings. Includes the per-app permission tiers that decide what will actually work.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "source": "./mac-control",
       "category": "productivity",
       "author": {
@@ -59,7 +59,7 @@
     {
       "name": "ultracode-lite",
       "description": "Run multi-agent Workflow orchestration on a lean budget: scout inline, fan out narrow, set model and effort on every agent (they inherit your expensive session defaults otherwise), pipeline instead of parallel, and verify only what is expensive to get wrong. Installs as /ultracode-lite.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "source": "./ultracode-lite",
       "category": "productivity",
       "author": {
@@ -71,7 +71,7 @@
     {
       "name": "c-assistant",
       "description": "Triage every Claude Code session you have open and report which ones are blocked on you - the question each one asked, what only you can do, and where two sessions are duplicating work. Includes /c-assistant-voice, a spoken variant for when your hands are busy.",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "source": "./c-assistant",
       "category": "productivity",
       "author": {
@@ -83,7 +83,7 @@
     {
       "name": "refresh",
       "description": "Show the last prompt you actually typed, word for word, read from the session transcript on disk rather than from a summarized context.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "source": "./refresh",
       "category": "productivity",
       "author": {
@@ -95,7 +95,7 @@
     {
       "name": "ultra-prompt",
       "description": "Rewrite the prompt you just typed into a stronger one before you send it. Gathers the session's real context first - actual paths, project instructions, what this session has been doing - hands it to a more capable model, then prints the rewrite and stops. It never runs the prompt.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "source": "./ultra-prompt",
       "category": "productivity",
       "author": {
@@ -107,7 +107,7 @@
     {
       "name": "rename-session",
       "description": "Rename the current session from what the conversation was actually about, not from your first message. Writes both places the app writes on a rename, so the title survives in the resume picker.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "source": "./rename-session",
       "category": "productivity",
       "author": {
@@ -119,7 +119,7 @@
     {
       "name": "product-forge",
       "description": "A propose/apply loop that keeps a product competitive without letting it sprawl: weekly review against the tools people actually choose, filtered hard for small and genuinely useful, applied only after you approve each numbered item.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "source": "./product-forge",
       "category": "productivity",
       "author": {
@@ -131,7 +131,7 @@
     {
       "name": "perf-pass",
       "description": "A dedicated performance session for an app you maintain - idle CPU, memory, GPU cost - with measured before/after numbers as the only accepted proof, and a hard rule against touching a running copy.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "source": "./perf-pass",
       "category": "productivity",
       "author": {
@@ -143,7 +143,7 @@
     {
       "name": "skill-forge",
       "description": "A propose/apply loop that audits everything you have authored for Claude - commands, skills, helper scripts, published plugins - finds real defects with quotable fixes, and applies only the numbered items you approve.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "source": "./skill-forge",
       "category": "productivity",
       "author": {
@@ -154,8 +154,8 @@
     },
     {
       "name": "memory-curate",
-      "description": "Audit what Claude remembers across sessions and propose fixes: stale facts, duplicates, oversized files, and memories trapped in a project you no longer open. Proposes only - nothing is written until you approve numbered items.",
-      "version": "1.0.0",
+      "description": "Audit what Claude remembers across sessions and propose fixes: stale facts, duplicates, oversized files, an index that has outgrown its load limit, and memories trapped in a project you no longer open. Proposes only, and nothing is written until you approve numbered items.",
+      "version": "1.1.0",
       "source": "./memory-curate",
       "category": "productivity",
       "author": {
@@ -167,7 +167,7 @@
     {
       "name": "synth-mode",
       "description": "Makes writing stop sounding machine-made, by removing tells rather than adding style to fake a human. Picks one register per reader, kills trope phrases and over-polish, and replaces the best line in every draft with the plain version, because nobody writing a real email lands a good one. Learns your voice from samples you confirm you typed yourself. Named for Fallout 4's synths - the good ones pass.",
-      "version": "2.1.0",
+      "version": "2.2.0",
       "source": "./synth-mode",
       "category": "productivity",
       "author": {
@@ -179,7 +179,7 @@
     {
       "name": "chrome-tabs-all",
       "description": "Clear every leftover Claude tab group in Chrome, not just this session's. Closes tabs by exact tab ID harvested from other sessions' transcripts - never by URL, because your tabs and Claude's routinely share URLs. Leaves live sessions and your own tabs alone. macOS + Chrome.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "source": "./chrome-tabs-all",
       "category": "productivity",
       "author": {
@@ -191,7 +191,7 @@
     {
       "name": "voidharbor",
       "description": "The whole set in one install - all fifteen skills, namespaced /voidharbor:<name>. Install this bundle, or pick skills a la carte below.",
-      "version": "1.5.1",
+      "version": "1.6.0",
       "source": "./voidharbor",
       "category": "productivity",
       "author": {

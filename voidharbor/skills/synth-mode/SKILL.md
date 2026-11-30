@@ -50,7 +50,8 @@ and where. "Reply to a supplier who owes us a quote." "Landing page copy for
 homeowners." This selects one register and rules out the others. Skipping this step is
 what collapses every surface into a single voice.
 
-**2. Read the matching block in `registers.md`, and only that block.**
+**2. Read the matching block in `registers.md`, and only that block.** Do not apply
+correspondence rules to web copy or the reverse.
 
 **3. Load the voice profile, or declare that you have none.** Check for
 `~/.claude/synth-mode/voice.md`. If it is there, read it and match the samples for
@@ -91,3 +92,14 @@ clean prose, because a reader can feel the intent behind it.
 
 Do not treat short as a style. Real messages are short because the writer said the thing
 and stopped, not because brevity was the goal.
+
+## Batches
+
+In any batch of twenty or more messages to different people, no closing phrase may
+repeat more than twice per twenty messages, and at least a quarter of the messages must
+end on something that is not an easy-out: a plain question, a flat sign-off, or nothing
+at all. Count them before the batch goes out.
+
+A quoted example in this skill is a shape to learn from, never a line to type. If a line
+copied from any document lands in your output verbatim, the output is a copy of that
+document, and that is the failure this skill exists to prevent.

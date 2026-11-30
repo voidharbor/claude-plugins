@@ -6,7 +6,7 @@ Do the task given as the argument, using the Workflow tool, but under the lean
 budget below. Same structure as a full orchestration, a fraction of the spend and
 wall clock.
 
-If no argument was given, ask what to run — do not launch a workflow on a guess.
+If no argument was given, ask what to run. Do not launch a workflow on a guess.
 
 ## The one-line version
 
@@ -16,7 +16,7 @@ only what is expensive to get wrong.
 
 ## Establish your machine's facts first
 
-These numbers are per-machine and per-session. Do not assume them — check, once,
+These numbers are per-machine and per-session. Do not assume them: check, once,
 before sizing anything:
 
 | Fact | How to get it | Consequence |
@@ -26,7 +26,7 @@ before sizing anything:
 | Session model | The model running the main loop | Agents inherit it unless `opts.model` is set. Most stages do not need the top tier. |
 | Workflow size guideline | `/config` → "Dynamic workflow size" | Lean mode caps below this. See ladder. |
 
-## Step 1 — Decide whether to spawn anything at all
+## Step 1: Decide whether to spawn anything at all
 
 The cheapest workflow is the one not run. Do the work inline, with no Workflow call, when:
 
@@ -39,7 +39,7 @@ Only reach for Workflow when there is **real fan-out** (many independent items) 
 genuine need for **independent perspectives**. Say in one line why a workflow is
 warranted before launching it. If it is not, just do the task and say so.
 
-## Step 2 — Scout inline before fanning out
+## Step 2: Scout inline before fanning out
 
 Never pay an agent to discover the work-list. In the main loop, cheaply establish:
 
@@ -50,25 +50,25 @@ Never pay an agent to discover the work-list. In the main loop, cheaply establis
 Then pass that concrete list into the workflow via `args`. An agent handed
 `["a.ts","b.ts"]` costs a fraction of one told "find the relevant files."
 
-## Step 3 — Size the fan-out (hard ladder)
+## Step 3: Size the fan-out (hard ladder)
 
 | Task shape | Agents | Verify pass |
 |---|---|---|
 | Known files, one dimension | **1–3** | none |
 | Multi-file review, focused research, ≤10 migration sites | **4–7** | one batched verifier |
 | Audit / "be comprehensive" / wide sweep | **8–12** *(ceiling)* | one verifier per finding, single vote |
-| Anything larger | **ask first** | — |
+| Anything larger | **ask first** | n/a |
 
 Rules:
 - **Never exceed 12 agents** in lean mode unless the user explicitly says "no limit"
   or asks for a full-scale run.
-- **Never exceed the concurrency cap** in a single `parallel()`/`pipeline()` —
+- **Never exceed the concurrency cap** in a single `parallel()`/`pipeline()`:
   beyond that it queues.
 - Prefer **more items per agent** over more agents: batch 3–5 cheap items into one
   agent call instead of one agent per item. Every agent pays a fixed system-prompt
   and context-loading tax; batching amortizes it.
 
-## Step 4 — Assign model and effort per agent (do not skip this)
+## Step 4: Assign model and effort per agent (do not skip this)
 
 Set `model` and `effort` on **every** `agent()` call. Defaults are the expensive path.
 
@@ -81,7 +81,7 @@ Set `model` and `effort` on **every** `agent()` call. Defaults are the expensive
 At most **one or two** top-tier agents in a lean workflow, and only at the end.
 If a stage's output is a list, a diff, or a yes/no, it is not a top-tier stage.
 
-## Step 5 — Structure for speed
+## Step 5: Structure for speed
 
 - **`pipeline()` by default.** Only use `parallel()` when a stage genuinely needs *all*
   prior results at once (dedup across the full set, early-exit on zero, cross-comparison).
@@ -96,7 +96,7 @@ If a stage's output is a list, a diff, or a yes/no, it is not a top-tier stage.
 - **Guard with budget** when a token target was set:
   `while (budget.total && budget.remaining() > 60_000) { ... }`
 
-## Step 6 — Verify sparingly
+## Step 6: Verify sparingly
 
 A full-scale orchestration runs 3–5 adversarial voters per finding. Lean mode does not.
 
@@ -106,12 +106,12 @@ A full-scale orchestration runs 3–5 adversarial voters per finding. Lean mode 
 - **Batch it**: one verifier handles up to 5 findings in a single call.
 - Skip verification entirely for descriptive output (summaries, inventories, maps).
 
-## Step 7 — Report honestly
+## Step 7: Report honestly
 
 At the end, say in 2–4 lines:
 
 - agents spawned / models used
-- what was **capped or dropped** (top-N, batch limits, skipped verification) — never let
+- what was **capped or dropped** (top-N, batch limits, skipped verification). Never let
   a bounded sweep read as exhaustive coverage
 - what a full-scale run would have added, so the user can call for it if they want it
 

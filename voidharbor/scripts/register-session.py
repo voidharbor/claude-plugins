@@ -4,7 +4,7 @@
 that owns it. Ships with the c-assistant plugin; a personal copy may also
 run, since the write is idempotent.
 
-Fires on startup, resume, /clear, and compact -- so a long-lived window
+Fires on startup, resume, /clear, and compact, so a long-lived window
 re-registers itself whenever its session id changes. Writes one small JSON
 file per session id. Entries for dead processes are ignored by consumers and
 overwritten when a session re-registers.
@@ -24,7 +24,7 @@ SCRIPT_PATH = os.path.abspath(__file__)
 def duplicate_hook_copy(script_path, plugins_file, settings_file):
     """The voidharbor bundle's copy defers when standalone c-assistant is
     installed and enabled. Registration is idempotent, so a double fire here
-    only wastes a ps walk and a prune pass -- but one owner keeps the
+    only wastes a ps walk and a prune pass, but one owner keeps the
     registry simple to reason about across both copies."""
     parts = os.path.normpath(script_path).split(os.sep)
     if "c-assistant" in parts:
@@ -50,7 +50,7 @@ def prune_dead_entries(reg_dir, live_pids, keep_sid):
 
     Runs on every registration so the registry tracks reality instead of
     accumulating: measured 2026-08-02, 55 of 68 entries carried dead pids
-    after a single day. keep_sid is never pruned -- our own entry may race
+    after a single day. keep_sid is never pruned: our own entry may race
     this scan. Best-effort throughout: a prune failure must never break
     registration."""
     for path in glob.glob(os.path.join(reg_dir, "*.json")):
@@ -121,7 +121,7 @@ def main():
         "tty": tty,
         "app": app,
         # SeaShell stamps this into every pane; it is how send-to-pane.py
-        # addresses the control socket. Absent outside SeaShell -- and its
+        # addresses the control socket. Absent outside SeaShell, and its
         # absence is itself a guard: no pane_id, no delivery.
         "pane_id": os.environ.get("SEASHELL_PANE_ID") or None,
         "cwd": data.get("cwd", ""),
@@ -141,7 +141,7 @@ def main():
             ).stdout.split()
         )
     except Exception:
-        return  # no snapshot, no pruning -- never guess at liveness
+        return  # no snapshot, no pruning: never guess at liveness
     prune_dead_entries(REG, live, sid)
 
 

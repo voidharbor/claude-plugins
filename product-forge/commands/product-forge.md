@@ -1,5 +1,5 @@
 ---
-description: Use when a product you maintain needs a recurring competitive review — what the tools people actually choose ship that yours does not — and you want the findings as a short list of numbered items to approve or reject, not as edits. Proposes only; /product-forge-apply builds what you approve.
+description: Use when a product you maintain needs a recurring competitive review (what the tools people actually choose ship that yours does not) and you want the findings as a short list of numbered items to approve or reject, not as edits. Proposes only; /product-forge-apply builds what you approve.
 ---
 
 Keep a product competitive without letting it sprawl.
@@ -15,40 +15,40 @@ of it, and proposing a **small** number of concrete improvements.
 
 ---
 
-## Step 0 — read the ground truth first
+## Step 0: read the ground truth first
 
 Do not research before you know what already exists. In order:
 
 1. The repo's README.
 2. `git log --oneline -20`.
-3. Any design doc or roadmap in the repo — especially a deferred or won't-do
+3. Any design doc or roadmap in the repo, especially a deferred or won't-do
    list. Everything there was already costed and consciously cut.
-4. `~/.claude/product-forge/<repo-name>/ledger.json` — every idea previously
+4. `~/.claude/product-forge/<repo-name>/ledger.json`: every idea previously
    proposed, with its outcome. Create it as `{"proposed": []}` if missing.
 
 An idea that is already built, already deferred with a stated reason, or already
 in the ledger as rejected **must not be proposed again**. Re-proposing something
 the user already said no to is the fastest way to make them stop reading these.
 
-## Step 1 — research the field
+## Step 1: research the field
 
-Work out the competitive set from the README's own positioning — what does this
+Work out the competitive set from the README's own positioning: what does this
 product describe itself as an alternative to? Then use WebSearch: the rivals'
 release notes and docs, plus whatever forum and community threads from the last
 year say people actually switch for.
 
 You are looking for two things specifically:
 
-- **Table stakes the product is missing** — the thing a reviewer would call out
+- **Table stakes the product is missing**: the thing a reviewer would call out
   immediately. These matter more than novelties.
-- **Small high-leverage features** — something under a few hundred lines that
+- **Small high-leverage features**: something under a few hundred lines that
   changes daily use.
 
 Ignore anything that is a whole product direction (a cloud service, a plugin
 ecosystem, a config language, collaboration). Those are strategy decisions, not
 review findings.
 
-## Step 2 — filter hard
+## Step 2: filter hard
 
 Every candidate must pass **all** of these. Write the verdict per item; do not
 silently drop things.
@@ -59,20 +59,20 @@ silently drop things.
 | **No heavy dependency** | Needs a new runtime, a WASM blob, or a large library |
 | **Keeps the security posture** | Widens an attack surface, relaxes a CSP or sandbox, adds a new privileged surface, or lets untrusted bytes become markup |
 | **Keeps the product's identity** | Reverses a design decision the repo records as deliberate |
-| **Actually useful to the owner** | Score against how the owner really uses it — the README and commit history tell you — not against a general audience |
-| **Not already deferred** | Appears in the deferred list with a stated reason, unless you have a genuinely new argument — and then say what changed |
+| **Actually useful to the owner** | Score against how the owner really uses it (the README and commit history tell you), not against a general audience |
+| **Not already deferred** | Appears in the deferred list with a stated reason, unless you have a genuinely new argument, and then say what changed |
 
 Cap the output at **4 items**. Fewer is better. A week with one strong proposal
 beats a week with six mediocre ones. If nothing clears the bar, say so and
-propose nothing — that is a valid and useful outcome.
+propose nothing. That is a valid and useful outcome.
 
-## Step 3 — write the proposals
+## Step 3: write the proposals
 
 Append to `~/.claude/product-forge/<repo-name>/PROPOSALS.md`, under a heading
 `## Awaiting your yes or no`.
 
 **One inbox.** If the user already keeps a single review file they actually
-read, append to that instead — never create a second queue they have to
+read, append to that instead. Never create a second queue they have to
 remember to visit. A queue nobody visits is where proposals go to die.
 
 Format each item exactly like this, with `<NAME>` an uppercase slug of the repo:
@@ -83,14 +83,14 @@ Format each item exactly like this, with `<NAME>` an uppercase slug of the repo:
   WHO HAS IT: <which rivals ship this, so the owner can judge whether it is table stakes>
   COST: <files touched, rough line count, any new dependency>
   RISK: <what could regress, or "none identified">
-  IF YES: reply "<NAME>-<n> yes" — /product-forge-apply implements it, runs the
+  IF YES: reply "<NAME>-<n> yes". /product-forge-apply implements it, runs the
   repo's own gate, and pushes. If anything fails it stops and reports instead.
 ```
 
-Number continues from the highest ever used — read the ledger, do not restart
+Number continues from the highest ever used: read the ledger, do not restart
 at 1.
 
-## Step 4 — update the ledger
+## Step 4: update the ledger
 
 Write every proposed item to the ledger:
 
@@ -104,7 +104,7 @@ Write every proposed item to the ledger:
 `status` is one of `awaiting`, `approved`, `rejected`, `shipped`. Only
 `/product-forge-apply` moves an item past `awaiting`.
 
-## Step 5 — report
+## Step 5: report
 
 Print a short summary: what you researched, what you rejected and why, what you
 proposed, and where the proposals file is. Keep it to a screen.
@@ -119,5 +119,5 @@ proposed, and where the proposals file is. Keep it to a screen.
 - **Nothing about the user's other projects, clients, or businesses** goes into
   this repo, its issues, or anything staged for it. Sessions often span
   confidentiality boundaries; this loop must not carry material across one.
-- If the repo has uncommitted changes, say so and stop — do not audit a dirty
+- If the repo has uncommitted changes, say so and stop. Do not audit a dirty
   tree and propose work on top of something half-finished.

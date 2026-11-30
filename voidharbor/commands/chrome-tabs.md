@@ -15,13 +15,13 @@ Every other tab in Chrome belongs to the user or to another live Claude session.
 
 So there is exactly one correct scope: your own tabs. If you find yourself
 enumerating Chrome with AppleScript and reasoning about which tabs some *other*
-session might own, stop — that is the failure mode this skill exists to prevent.
+session might own, stop. That is the failure mode this skill exists to prevent.
 Assume several sessions may be running at once, some mid-task in the browser.
 
 ## Procedure
 
 1. `tabs_context_mcp` with no arguments. If it says no tab group exists, this
-   session has nothing to clean up. Say so and stop — do not go looking elsewhere.
+   session has nothing to clean up. Say so and stop. Do not go looking elsewhere.
 2. For each tab it lists, decide keep or close using the table.
 3. `tabs_close_mcp` once per tab, one tab ID per call. It reports tabs remaining.
 4. Closing the last tab auto-removes the group and the chip disappears from the
@@ -45,14 +45,14 @@ Leaving a tab open costs nothing. Closing one that was still needed costs a re-l
 ## What you cannot do
 
 - **You cannot close another session's group *from this skill*.** Not through the
-  MCP (scoped to yours), and not through computer-use — Chrome is granted at
+  MCP (scoped to yours), and not through computer-use: Chrome is granted at
   **read** tier, so clicks and keystrokes are blocked there by design.
   Cross-session cleanup is a separate plugin: **`chrome-tabs-all`**, which closes
   tabs by exact tab ID harvested from other sessions' transcripts. Point the user
   at it when they want the whole tab strip cleared; do not improvise it here.
 - **Never use `osascript` to close a Chrome tab you identified by URL or title.**
   AppleScript cannot see tab groups, so it cannot tell a Claude tab from one of
-  the user's — duplicate URLs across the two are the normal case. It is the one
+  the user's. Duplicate URLs across the two are the normal case. It is the one
   tool that will cheerfully close the wrong thing. (Closing by *exact tab ID* is
   sound and is what `chrome-tabs-all` does; guessing from a URL never is.)
 - Leftover "✅ Claude" chips from sessions that ended without cleaning up are the
@@ -69,7 +69,7 @@ Say what you can and cannot reach, then give something actionable:
   Transcripts live in `~/.claude/projects/<project-slug>/*.jsonl`, where the slug
   is the project path with `/` replaced by `-`. A transcript touched in the last
   few minutes means that session is working right now. Your own session ID is in
-  your system prompt — exclude it, since your transcript contains whatever you
+  your system prompt. Exclude it, since your transcript contains whatever you
   just dumped and will match everything.
 - Attribute tabs to sessions by grepping those transcripts for the URLs, rather
   than guessing from favicons.
@@ -79,5 +79,5 @@ Then report and let the user decide. Do not close another session's tabs on infe
 ## When to run this
 
 At the end of any turn where you opened Chrome tabs, and whenever asked. Do not
-wait to be told — sessions finishing browser work and abandoning their groups is
+wait to be told: sessions finishing browser work and abandoning their groups is
 exactly what creates the pile-up.

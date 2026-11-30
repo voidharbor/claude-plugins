@@ -1,9 +1,9 @@
 ---
-description: Use when the user asks by voice what their other Claude sessions are waiting on, or wants their session triage read aloud — hands busy, eyes elsewhere. The spoken variant of /c-assistant.
+description: Use when the user asks by voice what their other Claude sessions are waiting on, or wants their session triage read aloud (hands busy, eyes elsewhere). The spoken variant of /c-assistant.
 ---
 
 Voice branch of `/c-assistant`. **Do the triage exactly as that command
-specifies** — read `${CLAUDE_PLUGIN_ROOT}/commands/c-assistant.md` and follow
+specifies**: read `${CLAUDE_PLUGIN_ROOT}/commands/c-assistant.md` and follow
 its procedure, judgment table, cross-session analysis, and hard rules in full.
 Nothing about *what counts as blocked* changes here.
 
@@ -32,7 +32,7 @@ must never contain anything that is meaningless out loud.
 Three parts, in this order, no headings:
 
 1. **The headline number, then the single most valuable action.** Lead with the
-   one answer that unblocks the most work — the cross-session insight from the
+   one answer that unblocks the most work: the cross-session insight from the
    parent's step 5, if there is one. That is the whole reason they ran this.
 2. **At most three items.** For each: the recognisable handle, one sentence on
    what it wants, and the decision to make. If two sessions are stuck behind
@@ -44,12 +44,12 @@ Anything past the top three is noise in audio. Say *"there are four more, none
 urgent"* and stop.
 
 **Target 20 to 30 seconds of speech.** Roughly 60 to 90 words. If it runs
-longer, you are reporting instead of triaging — cut to the decisions.
+longer, you are reporting instead of triaging. Cut to the decisions.
 
 ## Still write the drafts
 
 The drafts are the point of the parent command and they survive here. Write
-every one of them, to the parent's standard, **as text in the chat** — those
+every one of them, to the parent's standard, **as text in the chat**, because those
 are read and pasted with the eyes. Just do not read them aloud unless asked.
 
 So: **spoken summary short, on-screen drafts complete.** The voice is an index
@@ -57,7 +57,7 @@ into the text, not a replacement for it.
 
 ## If the user answers back by voice
 
-They may reply conversationally — *"what about the second one"*, *"read me that
+They may reply conversationally: *"what about the second one"*, *"read me that
 draft"*, *"just tell me the importer one"*. Answer the follow-up directly and
 stay short. Do not re-read the whole list.
 
@@ -69,7 +69,7 @@ Every hard rule in `/c-assistant` applies here unchanged, in particular:
   aloud is not delivering it. The user still pastes it themselves.
 - **Never carry detail sideways between sessions.** Sessions often span
   separate clients, employers, or confidentiality boundaries, and that does not
-  relax because the output is audio — if anything, spoken summaries blur
+  relax because the output is audio. If anything, spoken summaries blur
   context more easily. Say *that* a session is blocked, not what it contains.
 - **Never invent a fact only the user holds.** Out loud this is more dangerous
   than in text, because a confident sentence in a natural voice is easy to

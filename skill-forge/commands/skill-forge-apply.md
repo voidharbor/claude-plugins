@@ -1,14 +1,14 @@
 ---
-description: Use when the user has approved numbered SKILL- items from /skill-forge and wants them applied — or asks to apply, publish, or ship an approved skill fix. The only half of the loop that writes anything.
+description: Use when the user has approved numbered SKILL- items from /skill-forge and wants them applied, or asks to apply, publish, or ship an approved skill fix. The only half of the loop that writes anything.
 ---
 
-Take the items the user approved, make the edits, and — where a public copy
-exists — publish them. This is the only half of the loop that writes.
+Take the items the user approved, make the edits, and, where a public copy
+exists, publish them. This is the only half of the loop that writes.
 
 Optional argument: a specific item (`/skill-forge-apply SKILL-002`), or
 `--dry-run` to show what would change and stop.
 
-## Step 1 — find the answers
+## Step 1: find the answers
 
 ```bash
 date "+%Y-%m-%d %H:%M:%S %Z"
@@ -31,29 +31,29 @@ People answer in running plain text: `1 yes 2 no 4 yes but rename it`. So:
 If there are no unprocessed decisions, stop and say so. Do not fall back to
 applying anything.
 
-## Step 2 — load the staged proposal
+## Step 2: load the staged proposal
 
 Read `~/.claude/skill-forge/proposals-<date>.json` for the matching run. Each
 approved item carries `target`, `anchor`, and `change`.
 
 **Verify the anchor still matches the file exactly before editing.** If it does
 not, the file moved since the proposal was written. Skip the item and report it
-as stale rather than relocating the edit by inference — that guess is how a
+as stale rather than relocating the edit by inference. That guess is how a
 good loop starts corrupting files.
 
-## Step 3 — apply
+## Step 3: apply
 
 For each verified item:
 
-1. Edit `target` — replace or insert at the anchor, nothing else.
+1. Edit `target`: replace or insert at the anchor, nothing else.
 2. Re-read the result and confirm the file is still coherent. A command file
    that no longer parses as instructions is worse than the defect it fixed.
 
-## Step 4 — publish gate
+## Step 4: publish gate
 
 This step only exists if you publish skills somewhere public. If you do, it is
 a hard gate, not a formality: classify every file you touched before it goes
-anywhere (the `my-skills` plugin in this marketplace does exactly this — sort
+anywhere (the `my-skills` plugin in this marketplace does exactly this: sort
 by whether a stranger could run it).
 
 - Welded to one client, employer, or account → **never publish.** Apply
@@ -67,9 +67,9 @@ a defect in the proposal. Do not publish it, and say so. Credentials, contact
 details, and anything naming a private project never go into a public repo, in
 any form, including in an example.
 
-## Step 5 — push
+## Step 5: push
 
-Clone the public repo fresh rather than trusting a stale checkout — another
+Clone the public repo fresh rather than trusting a stale checkout: another
 session or machine may be ahead of you, and a stale copy is how you push a
 revert.
 
@@ -86,14 +86,14 @@ Then, per published skill:
 If the push is rejected as non-fast-forward, **pull and reapply. Never force.**
 Someone's work is on the other end of that rejection.
 
-## Step 6 — close the loop
+## Step 6: close the loop
 
-Mark handled items done in the inbox and remove them from the awaiting section
-— a decided item must not keep appearing. Declined items are recorded as
+Mark handled items done in the inbox and remove them from the awaiting section.
+A decided item must not keep appearing. Declined items are recorded as
 rejected so `/skill-forge` never reproposes them. Stale-anchor items go back to
 open with the reason, so the next run reproposes them against the current file.
 
-## Step 7 — report
+## Step 7: report
 
 Per item: applied and published, applied locally only and why, or skipped and
 why. Then the commit URLs. If nothing was approved, say that in one line rather

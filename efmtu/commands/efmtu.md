@@ -1,5 +1,5 @@
 ---
-description: Use when the user wants a short, plain answer instead of a thorough one — they asked a quick question, said an explanation was too long or too technical, or invoked this directly. Applies to the answer only, never to the work behind it.
+description: Use when the user wants a short, plain answer instead of a thorough one. They asked a quick question, said an explanation was too long or too technical, or invoked this directly. Applies to the answer only, never to the work behind it.
 ---
 
 **E**asy **F**or **M**e **T**o **U**nderstand.
@@ -33,6 +33,6 @@ A confident short wrong answer is the failure mode this command creates. Watch f
 ## What this does not shorten
 
 This governs the **response**, not the work. Keep reading files, running the
-commands, and checking the things you would normally check — then report briefly.
+commands, and checking the things you would normally check, then report briefly.
 
 Short answer ≠ skipped verification. If you didn't verify, say so in one line.

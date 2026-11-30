@@ -30,7 +30,7 @@ class BundleCopiesInSync(unittest.TestCase):
                 with open(src, "rb") as a, open(dst, "rb") as b:
                     self.assertEqual(
                         a.read(), b.read(),
-                        f"{dst_rel} drifted from the c-assistant original -- "
+                        f"{dst_rel} drifted from the c-assistant original: "
                         f"re-copy it (cp c-assistant/{src_rel} voidharbor/{dst_rel})",
                     )
 
