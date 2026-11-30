@@ -5,7 +5,7 @@
     "url": "https://github.com/voidharbor"
   },
   "metadata": {
-    "description": "Small, sharp Claude Code skills: answer briefly, audit what you have built, clean up after yourself, drive native macOS apps, recover what you last asked, sharpen a prompt before you send it, name sessions so you can find them, see which sessions are waiting on you, write without machine tells, keep what Claude remembers accurate, run multi-agent workflows without burning the budget, and keep what you ship reviewed, fast, and improving."
+    "description": "Small, sharp Claude Code skills: answer briefly, get blunt pushback when you want it, audit what you have built, clean up after yourself, drive native macOS apps, recover what you last asked, sharpen a prompt before you send it, name sessions so you can find them, see which sessions are waiting on you, write without machine tells, keep what Claude remembers accurate, run multi-agent workflows without burning the budget, and keep what you ship reviewed, fast, and improving."
   },
   "plugins": [
     {
@@ -189,9 +189,21 @@
       "homepage": "https://github.com/voidharbor/claude-plugins"
     },
     {
+      "name": "sparring",
+      "description": "A switch for sparring partner mode: /sparring on writes a blunt, anti-cheerleader profile into your CLAUDE.md, /sparring off removes it, and every change is backed up first. The profile is a plain file you edit, seeded with a default on first use.",
+      "version": "1.0.0",
+      "source": "./sparring",
+      "category": "productivity",
+      "author": {
+        "name": "voidharbor",
+        "url": "https://github.com/voidharbor"
+      },
+      "homepage": "https://github.com/voidharbor/claude-plugins"
+    },
+    {
       "name": "voidharbor",
-      "description": "The whole set in one install - all fifteen skills, namespaced /voidharbor:<name>. Install this bundle, or pick skills a la carte below.",
-      "version": "1.6.0",
+      "description": "The whole set in one install - all sixteen skills, namespaced /voidharbor:<name>. Install this bundle, or pick skills a la carte below.",
+      "version": "1.7.0",
       "source": "./voidharbor",
       "category": "productivity",
       "author": {

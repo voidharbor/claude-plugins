@@ -1,0 +1,9 @@
+{
+  "name": "sparring",
+  "description": "A switch for sparring partner mode: /sparring on writes a blunt, anti-cheerleader profile into your CLAUDE.md, /sparring off removes it, and every change is backed up first. The profile is a plain file you edit, seeded with a default on first use.",
+  "version": "1.0.0",
+  "author": {
+    "name": "voidharbor",
+    "url": "https://github.com/voidharbor"
+  }
+}
