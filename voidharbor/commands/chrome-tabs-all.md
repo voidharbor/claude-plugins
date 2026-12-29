@@ -65,7 +65,7 @@ session's tabs yanks the page out from under it.
 |---|---|
 | Session is live | Leave it. Name it in the report |
 | User says close everything anyway | `--close-orphans --include-live`, after telling them which sessions lose tabs |
-| Session is live in a terminal you can write to | Better: ask that session to run `/chrome-tabs` itself, so it knows its tabs are gone |
+| A live session's tabs should go too | Better: give the user `/chrome-tabs` to paste into that window, so the session closes its own tabs and knows they are gone |
 
 ## Liveness accuracy
 

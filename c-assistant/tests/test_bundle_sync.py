@@ -9,6 +9,8 @@ BUNDLE = os.path.join(HERE, "..", "..", "voidharbor")
 # lane, hooks included; a drifted copy means two installs behave
 # differently depending on which copy owns the session.
 SYNCED = [
+    ("commands/c-assistant.md", "commands/c-assistant.md"),
+    ("commands/c-assistant-voice.md", "commands/c-assistant-voice.md"),
     ("hooks/hooks.json", "hooks/hooks.json"),
     ("scripts/register-session.py", "scripts/register-session.py"),
     # Was missing from this list, and had duly drifted: the bundle's copy told

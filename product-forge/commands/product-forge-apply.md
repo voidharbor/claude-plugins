@@ -56,7 +56,8 @@ For each approved item, in ascending number order:
 
 A green test suite is not proof the app works. If the repo produces something
 that launches (an app, a server, a CLI), build the real artifact, start it,
-and confirm it does its first real thing before you call the item done. If a
+and confirm it does its first real thing before you call the item done. Then quit
+the copy you started, or the next item finds it running and skips packaging. If a
 running copy of the app is already open, skip packaging and say so; never
 rebuild an artifact underneath a live process.
 

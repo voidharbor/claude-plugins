@@ -78,7 +78,8 @@ Run the repo's own gate (typecheck, tests, build, whatever it defines) and,
 **only if no copy of the app was running when you started**, a packaged smoke
 test: launch the built artifact and confirm it does its first real thing (a
 shell spawns, a window renders, a request serves). A green suite with a dead
-artifact means the build is broken whatever the tests said.
+artifact means the build is broken whatever the tests said. Quit that copy
+afterwards, or the next run finds it open and has to stop before packaging.
 
 Nothing red gets pushed. Never `--force`.
 

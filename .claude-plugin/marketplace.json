@@ -23,7 +23,7 @@
     {
       "name": "my-skills",
       "description": "Inventory every command, skill, agent, hook and scheduled task you have authored, sorted generic to personal to private, so you know what is safe to publish before you publish it.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "source": "./my-skills",
       "category": "productivity",
       "author": {
@@ -71,7 +71,7 @@
     {
       "name": "c-assistant",
       "description": "Triage every Claude Code session you have open and report which ones are blocked on you - the question each one asked, what only you can do, and where two sessions are duplicating work. Includes /c-assistant-voice, a spoken variant for when your hands are busy.",
-      "version": "1.3.1",
+      "version": "1.4.0",
       "source": "./c-assistant",
       "category": "productivity",
       "author": {
@@ -95,7 +95,7 @@
     {
       "name": "ultra-prompt",
       "description": "Rewrite the prompt you just typed into a stronger one before you send it. Gathers the session's real context first - actual paths, project instructions, what this session has been doing - hands it to a more capable model, then prints the rewrite and stops. It never runs the prompt.",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "source": "./ultra-prompt",
       "category": "productivity",
       "author": {
@@ -119,7 +119,7 @@
     {
       "name": "product-forge",
       "description": "A propose/apply loop that keeps a product competitive without letting it sprawl: weekly review against the tools people actually choose, filtered hard for small and genuinely useful, applied only after you approve each numbered item.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "source": "./product-forge",
       "category": "productivity",
       "author": {
@@ -131,7 +131,7 @@
     {
       "name": "perf-pass",
       "description": "A dedicated performance session for an app you maintain - idle CPU, memory, GPU cost - with measured before/after numbers as the only accepted proof, and a hard rule against touching a running copy.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "source": "./perf-pass",
       "category": "productivity",
       "author": {
@@ -143,7 +143,7 @@
     {
       "name": "skill-forge",
       "description": "A propose/apply loop that audits everything you have authored for Claude - commands, skills, helper scripts, published plugins - finds real defects with quotable fixes, and applies only the numbered items you approve.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "source": "./skill-forge",
       "category": "productivity",
       "author": {
@@ -179,7 +179,7 @@
     {
       "name": "chrome-tabs-all",
       "description": "Clear every leftover Claude tab group in Chrome, not just this session's. Closes tabs by exact tab ID harvested from other sessions' transcripts - never by URL, because your tabs and Claude's routinely share URLs. Leaves live sessions and your own tabs alone. macOS + Chrome.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "source": "./chrome-tabs-all",
       "category": "productivity",
       "author": {
@@ -203,7 +203,7 @@
     {
       "name": "voidharbor",
       "description": "The whole set in one install - all sixteen skills, namespaced /voidharbor:<name>. Install this bundle, or pick skills a la carte below.",
-      "version": "1.7.0",
+      "version": "1.8.0",
       "source": "./voidharbor",
       "category": "productivity",
       "author": {

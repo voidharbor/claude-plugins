@@ -53,10 +53,10 @@ portable" in the packet and move on.
 
 ## 3. Hand it to a stronger model
 
-One subagent. **Always pass `model` explicitly.** Never omit it and never let the
-subagent inherit the session's model, or the rewrite runs at whatever the session
-happens to be set to, which on a cheap session is worse than not rewriting at all. Use
-the most capable model the account has.
+One subagent, `subagent_type: "general-purpose"`. **Always pass `model` explicitly.**
+Never omit it and never let the subagent inherit the session's model, or the rewrite
+runs at whatever the session happens to be set to, which on a cheap session is worse
+than not rewriting at all. Use the most capable model the account has.
 
 Give the subagent this, filled in:
 

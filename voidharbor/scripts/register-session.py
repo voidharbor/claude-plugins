@@ -120,10 +120,12 @@ def main():
         "pid": claude_pid,
         "tty": tty,
         "app": app,
-        # SeaShell stamps this into every pane; it is how send-to-pane.py
-        # addresses the control socket. Absent outside SeaShell, and its
-        # absence is itself a guard: no pane_id, no delivery.
+        # SeaShell stamps the pane id into every pane, and its Windows build also
+        # stamps which run of the app the pane belongs to. Pane ids are only
+        # unique within one run, so that build ignores an entry without the app
+        # id. Both are null outside SeaShell.
         "pane_id": os.environ.get("SEASHELL_PANE_ID") or None,
+        "app_id": os.environ.get("SEASHELL_APP_ID") or None,
         "cwd": data.get("cwd", ""),
         "transcript_path": data.get("transcript_path", ""),
         "source": data.get("source", ""),

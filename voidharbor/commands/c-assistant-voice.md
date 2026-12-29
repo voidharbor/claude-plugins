@@ -24,7 +24,7 @@ must never contain anything that is meaningless out loud.
 | Session IDs (`a3f8c2e1`) | how they'll recognise the window: *"the one you opened with 'fix the CSV importer'"* |
 | File paths, URLs, commands | *"a file on your Desktop"*, *"the analytics dashboard"* |
 | Markdown, blockquotes, bullets | plain connected sentences |
-| Counts of everything you scanned | only what is blocked |
+| Counts of everything you scanned | only what is blocked, plus one short sentence if some open windows could not be read |
 | The full draft reply | *"I've got a reply drafted for that one"* |
 
 ## Shape of the spoken answer

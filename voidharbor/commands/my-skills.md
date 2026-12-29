@@ -22,6 +22,7 @@ treat it as an error.
 |---|---|
 | User commands | `~/.claude/commands/*.md` |
 | User skills | `~/.claude/skills/*/SKILL.md` |
+| Helper scripts | `~/.claude/bin/*`, plus any other script a command, skill or hook runs. Report each on the row of whatever calls it, and say so if nothing does. Classify it too: a command is only as publishable as the script behind it |
 | Subagents | `~/.claude/agents/*.md` |
 | Project-scoped | `<project>/.claude/{commands/*.md,skills/*/SKILL.md,agents/*.md}` |
 | Hooks | the `hooks` key in `~/.claude/settings.json` and `settings.local.json` |
@@ -68,7 +69,7 @@ signals only and is therefore weaker.
 grep -niE '[a-z0-9.-]+\.(com|net|org|io|dev|app|co)|[0-9]{3}[-.][0-9]{3}[-.][0-9]{4}|[a-z0-9._%+-]+@[a-z0-9.-]+|(api[_-]?key|secret|token|password|passwd|bearer)[^a-z]|[0-9]+ [A-Z][a-z]+ (St|Ave|Rd|Dr|Ln|Blvd)|\b[0-9]{6,}\b' FILE
 
 # Tier-2 signals: this machine and this person
-grep -niE "$USER|$HOME|/Users/[a-z]|/home/[a-z]|MacBook|iMac" FILE
+grep -niE "$USER|$HOME|~/[a-z]|/Users/[a-z]|/home/[a-z]|MacBook|iMac" FILE
 ```
 
 Also flag any **capitalized multi-word proper noun** that is not a well-known

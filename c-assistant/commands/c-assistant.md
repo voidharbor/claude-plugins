@@ -1,5 +1,5 @@
 ---
-description: Use when the user asks what their other Claude sessions are waiting on, says they have too many sessions running, wants a triage of open sessions, or asks "what needs my input". Reads every recent session transcript and reports which ones are blocked on them, with a draft reply for each.
+description: Use when the user asks what their other Claude sessions are waiting on, says they have too many sessions running, wants a triage of open sessions, or asks "what needs my input". Reads every session open in a terminal right now and reports which ones are blocked on them, with a draft reply for each. Pass a time window (6h, 2d) to include sessions that are already closed.
 ---
 
 People who run several Claude Code sessions at once lose track of which ones are
@@ -13,7 +13,8 @@ Assume this runs in a fresh empty session with no context at all: everything you
 know about these projects has to come from the transcripts you read this turn. Do
 not lean on what "seems to be" going on.
 
-Optional argument: a time window (`6h`, `2d`) or a topic filter. Default 12 hours.
+Optional argument: a time window (`6h`, `2d`), which adds sessions that are already
+closed, or a topic filter. With no argument, only the windows open right now.
 
 ## Procedure
 
@@ -23,20 +24,27 @@ Optional argument: a time window (`6h`, `2d`) or a topic filter. Default 12 hour
 date "+%Y-%m-%d %H:%M:%S %Z"
 ```
 
-Transcript ages are the whole signal here. Do not reason about "live" or "stale"
-from anything but a real clock reading.
+A window waiting five minutes and one waiting six hours are different asks. Do not
+reason about age from anything but a real clock reading.
 
-### 2. Scan the transcripts
+### 2. Scan the open windows
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/session-scan.py" --hours 12 --self <your-own-session-id>
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/session-scan.py" --self <your-own-session-id>
 ```
 
-**If the user passed a window, put it here.** `/c-assistant 2d` means `--hours 48`,
-`6h` means `--hours 6`. The `12` above is only the default for a bare invocation.
-Running it after they asked for two days silently hides half of what they asked
-about. If they passed a topic filter instead of a window, keep 12 and filter when
-you report.
+This reports only sessions whose claude process is running in a terminal right now,
+each labeled like `OPEN in SeaShell (pts/4, pid 2546)`. It knows them from the registry
+this plugin's SessionStart hook writes in `~/.claude/session-registry/`, and it checks
+every pid against `ps` when it runs.
+
+**If the user passed a window, add it.** `/c-assistant 2d` means `--hours 48`, `6h`
+means `--hours 6`. That adds every transcript touched in that time to the open windows.
+Open ones keep their `OPEN in` label. Anything else is a closed window or a background
+run: report it as history, never on the action list. The one exception is while the
+WARNING from step 3 is there: a session without the label may then be one of those
+windows, so list its question and say you cannot tell whether it is still open. If they passed a topic filter
+instead, leave `--hours` off and filter when you report.
 
 Your session ID is in your system prompt: the scratchpad path contains it. Pass
 it, otherwise you report yourself back as a session needing input.
@@ -48,26 +56,19 @@ nothing. For any session where the tail is not enough to understand the ask:
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/session-scan.py" --full <session-id-prefix>
 ```
 
-### 3. Count what is actually running
+### 3. Read the header lines before the blocks
 
-```bash
-ps -eo pid,etime,command | grep "[c]laude" | grep -v "bg-pty-host\|bg-spare\|daemon run"
-```
+- **The WARNING about windows not in the registry.** They are open, but the scan
+  cannot tell which session each one holds. A window that was open before this plugin
+  was installed registers when it restarts, resumes, compacts or runs `/clear`. Report
+  them as "N more open windows I cannot read yet". Never leave them out and never
+  guess what is in them. If the user wants them now, run the scan again with
+  `--hours 12`, which finds them by transcript age.
+- **The count without a terminal.** Headless `claude -p` runs and background sessions,
+  left out on purpose. Mention them only if the number is surprising.
 
-**Match on `claude` itself, not on whatever flag they usually launch with.** Resumed
-sessions (`--resume`), headless runs (`claude -p`), and the desktop app all run
-without the flags an interactive shell alias adds. Grepping for a flag undercounts,
-and this step then writes those sessions off as closed windows.
-
-That is the live-process count. Compare it to the number of transcripts touched
-in the last ~30 minutes; they should roughly agree. A transcript touched 3 hours
-ago with no matching process is a closed window, not a waiting session. Say so
-rather than putting it on the action list.
-
-**Do not try to map a PID to a session.** Sessions started from the same
-directory all report the same cwd, and start times do not line up with transcript
-timestamps. Suggesting a `kill` here is a coin flip on somebody's live work. If
-the user wants one gone, they close that terminal window themselves.
+**Do not offer to kill anything.** The pid is there to tell windows apart. If the user
+wants one gone, they close that terminal window themselves.
 
 ### 4. Judge each session
 

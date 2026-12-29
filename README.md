@@ -86,9 +86,13 @@ same problem separately, or one that concluded something is impossible while
 another is still building toward it.
 
 `/c-assistant` and its spoken twin `/c-assistant-voice` are the whole surface,
-run when you remember to. A SessionStart hook records each session's
-pid and pane in a small on-disk registry so SeaShell can resolve a session id
-to the pane that owns it. Both the standalone plugin and the `voidharbor`
+run when you remember to. Since 1.4.0 the report covers only the windows open right
+now, and `/c-assistant 2d` adds the sessions you closed in the last two days. A
+SessionStart hook makes that possible: it records each session's pid and pane in a
+small on-disk registry, which SeaShell also uses to resolve a session id to the pane
+that owns it. A window that was open before you installed the plugin joins the registry
+when it restarts, resumes, compacts or runs `/clear`. Until then the report says it is
+there and that it cannot be read. Both the standalone plugin and the `voidharbor`
 bundle ship that hook, and installing both is fine: the bundle's copy checks
 whether standalone c-assistant is installed and enabled, and if so returns
 immediately, one registration, never two.

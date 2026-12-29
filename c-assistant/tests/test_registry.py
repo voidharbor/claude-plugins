@@ -1,4 +1,5 @@
-import importlib.util, json, os, tempfile, time, unittest
+import importlib.util, io, json, os, sys, tempfile, time, unittest
+from unittest import mock
 
 
 def load(name, filename):
@@ -7,6 +8,28 @@ def load(name, filename):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
+
+
+class RecordsTheSeaShellPane(unittest.TestCase):
+    """SeaShell's Windows build matches an entry to a pane only by the app id it
+    stamped there, so an entry without it is never matched."""
+
+    def test_writes_pane_and_app_id(self):
+        mod = load("register_session", "register-session.py")
+        for stamped, want in (("win32-4242", "win32-4242"), ("", None)):
+            with self.subTest(app_id=stamped), tempfile.TemporaryDirectory() as reg:
+                env = {"SEASHELL_PANE_ID": "pane-2-812", "SEASHELL_APP_ID": stamped}
+                with (
+                    mock.patch.object(mod, "REG", reg),
+                    mock.patch.dict(os.environ, env),
+                    mock.patch.object(
+                        sys, "stdin", io.StringIO('{"session_id": "s1"}')
+                    ),
+                ):
+                    mod.main()
+                with open(os.path.join(reg, "s1.json")) as f:
+                    rec = json.load(f)
+                self.assertEqual((rec["pane_id"], rec["app_id"]), ("pane-2-812", want))
 
 
 def write_entry(reg, sid, pid, pane_id="pane-1", tty="ttys004", age_s=0):

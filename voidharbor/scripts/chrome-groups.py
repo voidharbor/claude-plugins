@@ -101,7 +101,7 @@ end tell'''
 def registry_live():
     """session_id -> record, for registered sessions whose process is alive.
 
-    Read-only on purpose: c-assistant's session-scan.py owns pruning stale
+    Read-only on purpose: c-assistant's SessionStart hook owns pruning stale
     entries. A leftover entry here only ever makes this script MORE
     conservative. Returns None when the registry does not exist at all, which
     is a different thing from "it exists and nothing is live"."""

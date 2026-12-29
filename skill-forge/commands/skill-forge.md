@@ -15,11 +15,14 @@ Optional arguments:
 - `--dry-run` to do the whole audit and stage the proposals, but write nothing
   to the proposals inbox
 
+Run it on the machine that holds your `~/.claude` folder. A cloud session starts from
+a fresh clone without those files, so it would audit nothing.
+
 ## Step 1: read what exists
 
 ```bash
 date "+%Y-%m-%d %H:%M:%S %Z"
-ls ~/.claude/commands/*.md ~/.claude/skills/*/SKILL.md ~/.claude/bin/* 2>/dev/null
+find -L ~/.claude/commands ~/.claude/skills ~/.claude/bin -maxdepth 2 -type f 2>/dev/null
 ```
 
 Read **every** command and skill file in full, plus any helper script they call.
