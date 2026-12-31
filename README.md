@@ -1,9 +1,9 @@
 # claude-plugins
 
-Sixteen small skills for [Claude Code](https://claude.com/claude-code). Most are a
+Seventeen small skills for [Claude Code](https://claude.com/claude-code). Most are a
 single markdown file with no dependencies; `refresh` and `ultra-prompt` share one
-Python script, `chrome-tabs-all`, `rename-session`, `memory-curate` and `sparring` ship
-one each, and `c-assistant` two.
+Python script, `chrome-tabs-all`, `rename-session`, `memory-curate`, `sparring` and
+`seedyeah` ship one each, and `c-assistant` two.
 Nothing to build either way.
 
 ## Install
@@ -15,7 +15,7 @@ Everything at once:
 /plugin install voidharbor@voidharbor
 ```
 
-That gives you all sixteen, namespaced as `/voidharbor:<name>` (e.g. `/voidharbor:refresh`).
+That gives you all seventeen, namespaced as `/voidharbor:<name>` (e.g. `/voidharbor:refresh`).
 
 Or pick a la carte. Each skill is also its own plugin, independent of the rest:
 
@@ -44,8 +44,9 @@ Or pick a la carte. Each skill is also its own plugin, independent of the rest:
 | **memory-curate** | Audits what Claude remembers across sessions (stale facts, duplicates, files that grew into documents, memories trapped in a project you no longer open, an index that outgrew its load limit) and proposes numbered fixes. Additions must quote your own words, so it never memorises a claim that got corrected an hour later. | Python 3 |
 | **synth-mode** | Makes writing stop sounding machine-made. A skill, not a command: it loads before any human-facing writing, picks one register for the actual reader, kills trope phrases and over-polish, and replaces the best line in the draft with the plain version, because nobody writing a real email lands a good one. Learns your voice from samples you confirm you typed yourself, and keeps a batch of messages from all closing the same way. Named for Fallout 4's gen 3 synths. | nothing |
 | **sparring** | A switch for blunt mode. `/sparring on` writes a sparring-partner profile into your `CLAUDE.md`, so every session leads with the problem, holds its position until you give it a reason, and pairs each objection with an alternative. `/sparring off` takes it back out. The profile is a file you edit. | Python 3 |
+| **seedyeah** | Makes pictures from a description and edits photos with ByteDance's Seedream V5 Pro, through the Venice AI API. A skill, so `/seedyeah a red barn at dusk` and "make this with Seedream" both work. | [Venice AI](https://venice.ai) API key, Python 3, Pillow for edits |
 
-## Notes on thirteen of them
+## Notes on fourteen of them
 
 **`product-forge`** and **`perf-pass`** were extracted from the loop that maintains
 [SeaShell](https://github.com/voidharbor/seashell), a terminal pane manager, and
@@ -187,6 +188,17 @@ Scott Waddell's article [How I got Claude and ChatGPT to stop being sycophantic 
 The default text here is written from scratch, and replacing it with your own is the
 intended use.
 
+**`seedyeah`** sends one request to Venice AI for each run and saves the pictures as files.
+Put a Venice API key in `VENICE_API_KEY`. If Venice is connected in OpenCode, that key is
+used. A picture costs $0.06 at 1K and $0.11 at 2K (Venice's list price in December 2026),
+and `--dry-run` shows the current price without making anything. Size, shape and model are
+checked against Venice's live model list before a paid request goes out. An edit takes up to
+10 photos. Each is turned upright and stripped of its camera data, the location included,
+before it is sent. Descriptions and photos go to Venice, which passes them to ByteDance
+without your name, and ByteDance may keep them. `--model seedream-v5-5` uses the newer
+Seedream, which costs less and goes up to 4K. The folder `seedyeah/skills/seedyeah` also
+works in OpenCode: copy it to `~/.config/opencode/skills/`.
+
 **`efmtu`** ("Easy For Me To Understand") shortens the answer, never the work. It still reads the files and runs
 the checks. It just reports briefly. It explicitly refuses to let brevity turn "I
 don't know" into a confident guess, which is the usual failure mode of terseness
@@ -205,7 +217,8 @@ or dropped, so a bounded sweep never reads as exhaustive coverage.
 ## Requirements
 
 Claude Code with plugin support. `mac-control` and `chrome-tabs-all` are macOS-only.
-The scripts use the Python 3 standard library, with no packages to install.
+The scripts use the Python 3 standard library, with no packages to install. The one
+exception is photo edits in `seedyeah`, which need Pillow.
 
 ## License
 

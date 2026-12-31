@@ -5,7 +5,7 @@
     "url": "https://github.com/voidharbor"
   },
   "metadata": {
-    "description": "Small, sharp Claude Code skills: answer briefly, get blunt pushback when you want it, audit what you have built, clean up after yourself, drive native macOS apps, recover what you last asked, sharpen a prompt before you send it, name sessions so you can find them, see which sessions are waiting on you, write without machine tells, keep what Claude remembers accurate, run multi-agent workflows without burning the budget, and keep what you ship reviewed, fast, and improving."
+    "description": "Small, sharp Claude Code skills: answer briefly, get blunt pushback when you want it, audit what you have built, clean up after yourself, drive native macOS apps, recover what you last asked, sharpen a prompt before you send it, name sessions so you can find them, see which sessions are waiting on you, write without machine tells, keep what Claude remembers accurate, run multi-agent workflows without burning the budget, make pictures with Seedream, and keep what you ship reviewed, fast, and improving."
   },
   "plugins": [
     {
@@ -201,9 +201,21 @@
       "homepage": "https://github.com/voidharbor/claude-plugins"
     },
     {
+      "name": "seedyeah",
+      "description": "Makes pictures and edits photos with ByteDance's Seedream V5 Pro through Venice AI. A recipe for descriptions that work, a check of every picture before you see it, and the price up front. Takes the place and time out of a photo before it leaves your computer. Needs a Venice API key.",
+      "version": "1.0.0",
+      "source": "./seedyeah",
+      "category": "productivity",
+      "author": {
+        "name": "voidharbor",
+        "url": "https://github.com/voidharbor"
+      },
+      "homepage": "https://github.com/voidharbor/claude-plugins"
+    },
+    {
       "name": "voidharbor",
-      "description": "The whole set in one install - all sixteen skills, namespaced /voidharbor:<name>. Install this bundle, or pick skills a la carte below.",
-      "version": "1.8.0",
+      "description": "The whole set in one install - all seventeen skills, namespaced /voidharbor:<name>. Install this bundle, or pick skills a la carte below.",
+      "version": "1.9.0",
       "source": "./voidharbor",
       "category": "productivity",
       "author": {
